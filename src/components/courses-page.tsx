@@ -44,7 +44,8 @@ export default function CoursesPage() {
               </div>
               <div>
                 <p data-reveal className="text-sm text-muted">
-                  <Ed p={["courses", i, "$", "level"]} text={c.level} /> · <Ed p={["courses", i, "$", "len"]} text={c.len} />
+                  <Ed p={["courses", i, "$", "level"]} text={c.level} /> ·{" "}
+                  <Ed p={["courses", i, "$", "len"]} text={c.len} />
                 </p>
                 <h2
                   data-reveal
@@ -60,7 +61,9 @@ export default function CoursesPage() {
                     data-reveal
                     className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6"
                   >
-                    <dt className="text-muted"><Ed k="coursesPage.learn" text={d.learn} /></dt>
+                    <dt className="text-muted">
+                      <Ed k="coursesPage.learn" text={d.learn} />
+                    </dt>
                     <dd>
                       <ul className="space-y-1">
                         {d.items[i].learn.map((x) => (
@@ -73,15 +76,29 @@ export default function CoursesPage() {
                     data-reveal
                     className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6"
                   >
-                    <dt className="text-muted"><Ed k="coursesPage.who" text={d.who} /></dt>
-                    <dd><Ed p={["courses", i, "$", "who"]} text={d.items[i].who} /></dd>
+                    <dt className="text-muted">
+                      <Ed k="coursesPage.who" text={d.who} />
+                    </dt>
+                    <dd>
+                      <Ed
+                        p={["courses", i, "$", "who"]}
+                        text={d.items[i].who}
+                      />
+                    </dd>
                   </div>
                   <div
                     data-reveal
                     className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6"
                   >
-                    <dt className="text-muted"><Ed k="coursesPage.when" text={d.when} /></dt>
-                    <dd><Ed p={["courses", i, "$", "when"]} text={d.items[i].when} /></dd>
+                    <dt className="text-muted">
+                      <Ed k="coursesPage.when" text={d.when} />
+                    </dt>
+                    <dd>
+                      <Ed
+                        p={["courses", i, "$", "when"]}
+                        text={d.items[i].when}
+                      />
+                    </dd>
                   </div>
                 </dl>
                 <a

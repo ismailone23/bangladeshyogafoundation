@@ -271,16 +271,31 @@ const en = {
     body: "Message us and we will tell you where it is.",
     cta: "Send us a message",
   },
-// TODO(client): policy text is a plain template, have it reviewed against how the foundation really works before launch.
+  // TODO(client): policy text is a plain template, have it reviewed against how the foundation really works before launch.
   refund: {
     title: "Refund policy",
     updated: "Last updated: November 2026",
     sections: [
-      { h: "Before a course starts", p: "If you cancel at least 3 days before a course begins, we refund the full fee." },
-      { h: "After a course starts", p: "If you leave within the first week, we refund the fee for the remaining weeks. After the first week, fees are not refunded, but you may move to a later course." },
-      { h: "If we cancel", p: "If we cancel or reschedule a session or course, you can choose a full refund or a place in the new date." },
-      { h: "Free sessions", p: "Open-air community sessions are free, so no refund applies." },
-      { h: "How to ask", p: "Contact us using the details in the footer, with your name and the course you joined. We reply within a few days and pay refunds back by the method you used to pay." },
+      {
+        h: "Before a course starts",
+        p: "If you cancel at least 3 days before a course begins, we refund the full fee.",
+      },
+      {
+        h: "After a course starts",
+        p: "If you leave within the first week, we refund the fee for the remaining weeks. After the first week, fees are not refunded, but you may move to a later course.",
+      },
+      {
+        h: "If we cancel",
+        p: "If we cancel or reschedule a session or course, you can choose a full refund or a place in the new date.",
+      },
+      {
+        h: "Free sessions",
+        p: "Open-air community sessions are free, so no refund applies.",
+      },
+      {
+        h: "How to ask",
+        p: "Contact us using the details in the footer, with your name and the course you joined. We reply within a few days and pay refunds back by the method you used to pay.",
+      },
     ],
   },
   footer: {
@@ -563,16 +578,31 @@ const bn: typeof en = {
     body: "বার্তা পাঠান, কোথায় হচ্ছে জানিয়ে দেব।",
     cta: "আমাদের বার্তা পাঠান",
   },
-// TODO(client): policy text is a plain template, have it reviewed against how the foundation really works before launch.
+  // TODO(client): policy text is a plain template, have it reviewed against how the foundation really works before launch.
   refund: {
     title: "রিফান্ড নীতি",
     updated: "সর্বশেষ হালনাগাদ: নভেম্বর ২০২৬",
     sections: [
-      { h: "কোর্স শুরুর আগে", p: "কোর্স শুরুর অন্তত ৩ দিন আগে বাতিল করলে আমরা পুরো ফি ফেরত দিই।" },
-      { h: "কোর্স শুরুর পরে", p: "প্রথম সপ্তাহের মধ্যে ছেড়ে দিলে বাকি সপ্তাহগুলোর ফি ফেরত দিই। প্রথম সপ্তাহের পরে ফি ফেরত হয় না, তবে আপনি পরের কোনো কোর্সে যেতে পারেন।" },
-      { h: "আমরা বাতিল করলে", p: "আমরা কোনো সেশন বা কোর্স বাতিল বা পিছিয়ে দিলে আপনি পুরো ফেরত অথবা নতুন তারিখে একটি আসন বেছে নিতে পারেন।" },
-      { h: "বিনামূল্যের সেশন", p: "খোলা আকাশের কমিউনিটি সেশন বিনামূল্যে, তাই এতে রিফান্ড প্রযোজ্য নয়।" },
-      { h: "কীভাবে জানাবেন", p: "ফুটারের যোগাযোগের তথ্য ব্যবহার করে আপনার নাম ও কোর্সের নাম জানান। আমরা কয়েক দিনের মধ্যে উত্তর দিই এবং আপনি যে পদ্ধতিতে দিয়েছিলেন সেভাবেই ফেরত দিই।" },
+      {
+        h: "কোর্স শুরুর আগে",
+        p: "কোর্স শুরুর অন্তত ৩ দিন আগে বাতিল করলে আমরা পুরো ফি ফেরত দিই।",
+      },
+      {
+        h: "কোর্স শুরুর পরে",
+        p: "প্রথম সপ্তাহের মধ্যে ছেড়ে দিলে বাকি সপ্তাহগুলোর ফি ফেরত দিই। প্রথম সপ্তাহের পরে ফি ফেরত হয় না, তবে আপনি পরের কোনো কোর্সে যেতে পারেন।",
+      },
+      {
+        h: "আমরা বাতিল করলে",
+        p: "আমরা কোনো সেশন বা কোর্স বাতিল বা পিছিয়ে দিলে আপনি পুরো ফেরত অথবা নতুন তারিখে একটি আসন বেছে নিতে পারেন।",
+      },
+      {
+        h: "বিনামূল্যের সেশন",
+        p: "খোলা আকাশের কমিউনিটি সেশন বিনামূল্যে, তাই এতে রিফান্ড প্রযোজ্য নয়।",
+      },
+      {
+        h: "কীভাবে জানাবেন",
+        p: "ফুটারের যোগাযোগের তথ্য ব্যবহার করে আপনার নাম ও কোর্সের নাম জানান। আমরা কয়েক দিনের মধ্যে উত্তর দিই এবং আপনি যে পদ্ধতিতে দিয়েছিলেন সেভাবেই ফেরত দিই।",
+      },
     ],
   },
   footer: {

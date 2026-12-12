@@ -154,7 +154,9 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <p className="max-w-2xl pb-6 text-ink-2"><Ed k={`faq.items.${i}.a`} text={it.a} /></p>
+                <p className="max-w-2xl pb-6 text-ink-2">
+                  <Ed k={`faq.items.${i}.a`} text={it.a} />
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -201,7 +203,8 @@ export function LangSwitch({
   );
 }
 
-export const wrap = "mx-auto w-full max-w-[1920px] px-6 md:px-10 xl:px-16 2xl:px-24";
+export const wrap =
+  "mx-auto w-full max-w-[1920px] px-6 md:px-10 xl:px-16 2xl:px-24";
 export const btn =
   "inline-flex h-12 items-center rounded-full px-6 text-base transition-colors";
 
@@ -225,30 +228,66 @@ function ChangePhoto({ from }: { from: string }) {
     const form = new FormData();
     form.set("password", sessionStorage.getItem("adminPw") ?? "");
     form.set("file", file);
-    const r = await fetch("/api/admin/upload", { method: "POST", body: form }).catch(() => null);
+    const r = await fetch("/api/admin/upload", {
+      method: "POST",
+      body: form,
+    }).catch(() => null);
     const j = await r?.json().catch(() => null);
     setBusy(false);
     if (r?.ok) setPath(["img", from], j.path);
     else alert(j?.error ?? "Upload failed");
   };
   return (
-    <label className="absolute top-1/2 right-3 z-20 -translate-y-1/2 cursor-pointer rounded-full bg-white px-3 py-1.5 text-sm text-ink shadow" onClick={(e) => e.stopPropagation()}>
+    <label
+      className="absolute top-1/2 right-3 z-20 -translate-y-1/2 cursor-pointer rounded-full bg-white px-3 py-1.5 text-sm text-ink shadow"
+      onClick={(e) => e.stopPropagation()}
+    >
       {busy ? "Uploading…" : "Change photo"}
-      <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={pick} />
+      <input
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+        onChange={pick}
+      />
     </label>
   );
 }
 
-export function Photo({ src, alt, sizes, className = "", eager, fixed }: { src: string; alt: string; sizes: string; className?: string; eager?: boolean; fixed?: boolean }) {
+export function Photo({
+  src,
+  alt,
+  sizes,
+  className = "",
+  eager,
+  fixed,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+  eager?: boolean;
+  fixed?: boolean;
+}) {
   const { site } = useLang();
   const { editing } = useEdit();
   if (!src) return <div className="absolute inset-0 bg-paper-2" />;
   const shown = site.img[src] || src;
   // owner-supplied URLs can point anywhere and uploads are served by our API, so those skip Next's image optimiser
-  const plain = shown.startsWith("http") || shown.startsWith("/api/") || shown.startsWith("/uploads/");
+  const plain =
+    shown.startsWith("http") ||
+    shown.startsWith("/api/") ||
+    shown.startsWith("/uploads/");
   return (
     <>
-      <Image src={shown} alt={alt} fill sizes={sizes} unoptimized={plain} loading={eager ? "eager" : undefined} className={`object-cover ${className}`} />
+      <Image
+        src={shown}
+        alt={alt}
+        fill
+        sizes={sizes}
+        unoptimized={plain}
+        loading={eager ? "eager" : undefined}
+        className={`object-cover ${className}`}
+      />
       {editing && !fixed && <ChangePhoto from={src} />}
     </>
   );

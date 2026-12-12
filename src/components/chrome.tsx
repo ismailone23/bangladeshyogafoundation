@@ -63,7 +63,9 @@ export function Header() {
       data-dark={dark}
       className={`group fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${dark ? "bg-linear-to-b from-black/50 to-transparent text-white" : menu ? "bg-paper text-ink" : "bg-paper/90 text-ink shadow-[0_1px_0_var(--line)] backdrop-blur-md"}`}
     >
-      <div className={`${wrap} flex ${scrolled || !home ? "h-16" : "h-20"} items-center justify-between gap-4 transition-[height] duration-300`}>
+      <div
+        className={`${wrap} flex ${scrolled || !home ? "h-16" : "h-20"} items-center justify-between gap-4 transition-[height] duration-300`}
+      >
         <Link
           href={href("/")}
           className="flex items-center gap-3"
@@ -164,11 +166,14 @@ export function Footer() {
   const contact = [
     k.phone && { label: k.phone, href: phoneHref },
     k.whatsapp && { label: "WhatsApp", href: k.whatsapp },
-    k.address && { label: k.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.address)}` },
+    k.address && {
+      label: k.address,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.address)}`,
+    },
   ].filter(Boolean) as { label: string; href: string }[];
-  const social = [
-    k.facebook && { label: "Facebook", href: k.facebook },
-  ].filter(Boolean) as { label: string; href: string }[];
+  const social = [k.facebook && { label: "Facebook", href: k.facebook }].filter(
+    Boolean,
+  ) as { label: string; href: string }[];
   const column = (title: string, links: { label: string; href: string }[]) =>
     links.length > 0 && (
       <div>
@@ -206,8 +211,15 @@ export function Footer() {
         {column(t.footer.contact, contact)}
         {column(t.footer.follow, social)}
       </div>
-      <p className={`${wrap} mt-10 flex gap-6 border-t border-white/15 pt-6 text-sm text-white/75`}>
-        <Link href={href("/refund")} className="underline-offset-4 hover:underline">{t.footer.refund}</Link>
+      <p
+        className={`${wrap} mt-10 flex gap-6 border-t border-white/15 pt-6 text-sm text-white/75`}
+      >
+        <Link
+          href={href("/refund")}
+          className="underline-offset-4 hover:underline"
+        >
+          {t.footer.refund}
+        </Link>
       </p>
       <p className={`${wrap} mt-4 text-sm text-white/55`}>
         {t.footer.credit} {CREDITS}

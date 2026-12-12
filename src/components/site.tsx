@@ -7,7 +7,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLang } from "./lang";
 import { Ed } from "./edit";
-import { AboutSection, CoursesSection, EventSection, HeroSection } from "./sections";
+import {
+  AboutSection,
+  CoursesSection,
+  EventSection,
+  HeroSection,
+} from "./sections";
 import { Accordion, Label, Photo, Tabs, btn, useReveal, wrap } from "./parts";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -96,8 +101,12 @@ export default function Site() {
                   <span className="text-muted tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-serif text-2xl md:text-3xl"><Ed k={`now.items.${i}.t`} text={it.t} /></h3>
-                  <p className="text-ink-2"><Ed k={`now.items.${i}.d`} text={it.d} /></p>
+                  <h3 className="font-serif text-2xl md:text-3xl">
+                    <Ed k={`now.items.${i}.t`} text={it.t} />
+                  </h3>
+                  <p className="text-ink-2">
+                    <Ed k={`now.items.${i}.d`} text={it.d} />
+                  </p>
                 </li>
               ))}
             </ol>
@@ -153,7 +162,10 @@ export default function Site() {
                     className="pt-8"
                   >
                     <p className="font-serif text-2xl">
-                      <Ed k={`sessions.tabs.${tab}.place`} text={t.sessions.tabs[tab].place} />
+                      <Ed
+                        k={`sessions.tabs.${tab}.place`}
+                        text={t.sessions.tabs[tab].place}
+                      />
                     </p>
                     <ul className="mt-4 divide-y divide-line border-y border-line">
                       {t.sessions.tabs[tab].rows.map(([d, time, lvl], j) => (
@@ -161,12 +173,23 @@ export default function Site() {
                           key={j}
                           className="grid grid-cols-[1fr_auto] gap-x-6 py-4 sm:grid-cols-[1fr_8rem_9rem]"
                         >
-                          <span><Ed k={`sessions.tabs.${tab}.rows.${j}.0`} text={d} /></span>
+                          <span>
+                            <Ed
+                              k={`sessions.tabs.${tab}.rows.${j}.0`}
+                              text={d}
+                            />
+                          </span>
                           <span className="tabular-nums text-ink-2 sm:text-left">
-                            <Ed k={`sessions.tabs.${tab}.rows.${j}.1`} text={time} />
+                            <Ed
+                              k={`sessions.tabs.${tab}.rows.${j}.1`}
+                              text={time}
+                            />
                           </span>
                           <span className="col-span-2 text-muted sm:col-span-1">
-                            <Ed k={`sessions.tabs.${tab}.rows.${j}.2`} text={lvl} />
+                            <Ed
+                              k={`sessions.tabs.${tab}.rows.${j}.2`}
+                              text={lvl}
+                            />
                           </span>
                         </li>
                       ))}
@@ -199,13 +222,21 @@ export default function Site() {
                     <span className="font-serif text-5xl leading-none tabular-nums">
                       <Ed k={`events.items.${i}.day`} text={e.day} />
                     </span>
-                    <span className="text-muted md:mt-1 md:block"><Ed k={`events.items.${i}.mon`} text={e.mon} /></span>
+                    <span className="text-muted md:mt-1 md:block">
+                      <Ed k={`events.items.${i}.mon`} text={e.mon} />
+                    </span>
                   </div>
                   <div>
-                    <h3 className="font-serif text-2xl md:text-3xl"><Ed k={`events.items.${i}.t`} text={e.t} /></h3>
-                    <p className="mt-1 text-ink-2"><Ed k={`events.items.${i}.d`} text={e.d} /></p>
+                    <h3 className="font-serif text-2xl md:text-3xl">
+                      <Ed k={`events.items.${i}.t`} text={e.t} />
+                    </h3>
+                    <p className="mt-1 text-ink-2">
+                      <Ed k={`events.items.${i}.d`} text={e.d} />
+                    </p>
                   </div>
-                  <p className="text-muted"><Ed k={`events.items.${i}.where`} text={e.where} /></p>
+                  <p className="text-muted">
+                    <Ed k={`events.items.${i}.where`} text={e.where} />
+                  </p>
                   <a
                     href={href("/contact")}
                     className="text-green underline-offset-4 hover:underline"
@@ -248,8 +279,12 @@ export default function Site() {
                     data-reveal
                     className="grid gap-1 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6"
                   >
-                    <span className="font-serif text-xl"><Ed k={`founder.creds.${i}.t`} text={c.t} /></span>
-                    <span className="text-ink-2"><Ed k={`founder.creds.${i}.d`} text={c.d} /></span>
+                    <span className="font-serif text-xl">
+                      <Ed k={`founder.creds.${i}.t`} text={c.t} />
+                    </span>
+                    <span className="text-ink-2">
+                      <Ed k={`founder.creds.${i}.d`} text={c.d} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -290,7 +325,10 @@ export default function Site() {
                     <Ed k={`voices.items.${i}.q`} text={v.q} />
                   </blockquote>
                   <figcaption className="mt-6 text-ink-2">
-                    <Ed k={`voices.items.${i}.n`} text={v.n} /> <span className="text-muted">· <Ed k={`voices.items.${i}.r`} text={v.r} /></span>
+                    <Ed k={`voices.items.${i}.n`} text={v.n} />{" "}
+                    <span className="text-muted">
+                      · <Ed k={`voices.items.${i}.r`} text={v.r} />
+                    </span>
                   </figcaption>
                 </figure>
               ))}

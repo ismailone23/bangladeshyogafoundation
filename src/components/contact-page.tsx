@@ -39,13 +39,26 @@ export default function ContactPage() {
           <p data-reveal className="mt-6 max-w-md text-lg text-ink-2">
             <Ed k="contact.intro" text={c.intro} />
           </p>
-          <div data-reveal className="mt-12 rounded-2xl border-l-4 border-green bg-white p-6">
-            <h2 className="font-serif text-2xl"><Ed k="contact.where" text={c.where} /></h2>
-            <p className="mt-2 text-ink-2"><Ed k="contact.whereBody" text={c.whereBody} /></p>
-            {site.links.address && <p className="mt-4 font-medium">{site.links.address}</p>}
+          <div
+            data-reveal
+            className="mt-12 rounded-2xl border-l-4 border-green bg-white p-6"
+          >
+            <h2 className="font-serif text-2xl">
+              <Ed k="contact.where" text={c.where} />
+            </h2>
+            <p className="mt-2 text-ink-2">
+              <Ed k="contact.whereBody" text={c.whereBody} />
+            </p>
+            {site.links.address && (
+              <p className="mt-4 font-medium">{site.links.address}</p>
+            )}
           </div>
         </div>
-        <form data-reveal onSubmit={send} className="rounded-3xl bg-white p-6 md:col-span-7 md:p-10">
+        <form
+          data-reveal
+          onSubmit={send}
+          className="rounded-3xl bg-white p-6 md:col-span-7 md:p-10"
+        >
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="block">
               <Ed k="contact.name" text={c.name} />
@@ -88,7 +101,9 @@ export default function ContactPage() {
             >
               {c.send}
             </button>
-            <p className="text-sm text-muted"><Ed k="contact.note" text={c.note} /></p>
+            <p className="text-sm text-muted">
+              <Ed k="contact.note" text={c.note} />
+            </p>
           </div>
         </form>
       </div>

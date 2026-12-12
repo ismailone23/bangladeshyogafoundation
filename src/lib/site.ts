@@ -48,7 +48,8 @@ const DEFAULT_LINKS: Links = {
   phone: "+880 1940-633293",
   address: "Suvastu Rialto Tower, Level-7, Dhanmondi 4A, Dhaka",
   whatsapp: "https://wa.me/8801940633293",
-  facebook: "https://www.facebook.com/people/Bangladesh-Yoga-Foundation/61596440955878/",
+  facebook:
+    "https://www.facebook.com/people/Bangladesh-Yoga-Foundation/61596440955878/",
 };
 
 export function defaultSite(): SiteContent {
@@ -166,7 +167,9 @@ export function clean(input: unknown): SiteContent {
     text: Object.fromEntries(
       Object.entries(rec(i.text))
         .slice(0, 500)
-        .filter(([k, v]) => /^(en|bn)\.[\w.]+$/.test(k) && typeof v === "string")
+        .filter(
+          ([k, v]) => /^(en|bn)\.[\w.]+$/.test(k) && typeof v === "string",
+        )
         .map(([k, v]) => [k, (v as string).slice(0, 3000)]),
     ),
     img: Object.fromEntries(
@@ -229,17 +232,21 @@ export function textsFor(site: SiteContent, lang: Lang) {
       captions: site.gallery.map((g) => pick(g[lang], g.en)),
     },
   };
-  const own = Object.entries(site.text).filter(([k]) => k.startsWith(`${lang}.`));
+  const own = Object.entries(site.text).filter(([k]) =>
+    k.startsWith(`${lang}.`),
+  );
   if (!own.length) return out;
   // clone first: `out` shares nested arrays with the module-level content
   const copy = structuredClone(out);
   for (const [k, v] of own) {
     const keys = k.slice(lang.length + 1).split(".");
     let o: unknown = copy;
-    for (const key of keys.slice(0, -1)) o = (o as Record<string, unknown> | undefined)?.[key];
+    for (const key of keys.slice(0, -1))
+      o = (o as Record<string, unknown> | undefined)?.[key];
     const last = keys[keys.length - 1];
     // only replace an existing string, so an owner edit can never change the page structure
-    if (o && typeof (o as Record<string, unknown>)[last] === "string") (o as Record<string, unknown>)[last] = v;
+    if (o && typeof (o as Record<string, unknown>)[last] === "string")
+      (o as Record<string, unknown>)[last] = v;
   }
   return copy;
 }
