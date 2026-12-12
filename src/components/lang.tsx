@@ -9,11 +9,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import type { Lang } from "@/lib/content";
+import { barePath, localePath } from "@/lib/seo";
 import { defaultSite, textsFor, type SiteContent } from "@/lib/site";
 
-const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
+const LangCtx = createContext<{ lang: Lang; urlLang: Lang; setLang: (l: Lang) => void }>({
   lang: "en",
+  urlLang: "en",
   setLang: () => {},
 });
 const SiteCtx = createContext<SiteContent>(defaultSite());
@@ -24,12 +27,17 @@ const EditCtx = createContext<{ editing: boolean; setSite: (s: SiteContent) => v
 
 export function LangProvider({
   site: initial,
+  lang: urlLang,
   children,
 }: {
   site: SiteContent;
+  lang: Lang;
   children: ReactNode;
 }) {
-  const [lang, set] = useState<Lang>("en");
+  const router = useRouter();
+  const path = usePathname();
+  // the URL decides the language; only while editing does the switch flip it in place, so a draft is never lost
+  const [editLang, setEditLang] = useState<Lang | null>(null);
   const [site, setSite] = useState(initial);
   const [editing, setEditing] = useState(false);
   const setPath = useCallback((p: Path, v: string) => {
@@ -41,27 +49,30 @@ export function LangProvider({
       return n;
     });
   }, []);
-  const setLang = useCallback((l: Lang) => {
-    set(l);
-    document.documentElement.lang = l;
-    try {
-      localStorage.setItem("lang", l);
-    } catch {}
-  }, []);
+  const lang = (editing && editLang) || urlLang;
+  const setLang = useCallback(
+    (l: Lang) => {
+      if (editing) {
+        setEditLang(l);
+        document.documentElement.lang = l;
+      } else if (l !== urlLang) {
+        router.push(localePath(l, barePath(path)) + window.location.hash);
+      }
+    },
+    [editing, urlLang, path, router],
+  );
 
   useEffect(() => {
     try {
-      const s = localStorage.getItem("lang");
-      // restore after hydration, reading storage during render would mismatch the server HTML
+      // read after hydration, reading storage during render would mismatch the server HTML
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (s === "bn" || s === "en") setLang(s);
       if (sessionStorage.getItem("adminPw")) setEditing(true);
     } catch {}
-  }, [setLang]);
+  }, []);
 
   return (
     <SiteCtx.Provider value={site}>
-      <LangCtx.Provider value={{ lang, setLang }}>
+      <LangCtx.Provider value={{ lang, urlLang, setLang }}>
         <EditCtx.Provider value={{ editing, setSite, setPath }}>{children}</EditCtx.Provider>
       </LangCtx.Provider>
     </SiteCtx.Provider>
@@ -73,8 +84,10 @@ export function useEdit() {
 }
 
 export function useLang() {
-  const { lang, setLang } = useContext(LangCtx);
+  const { lang, urlLang, setLang } = useContext(LangCtx);
   const site = useContext(SiteCtx);
   const t = useMemo(() => textsFor(site, lang), [site, lang]);
-  return { lang, setLang, t, site };
+  /** An internal link in the page's own language: "/courses" becomes "/bn/courses" on Bangla pages. */
+  const href = useCallback((p: string) => localePath(urlLang, p), [urlLang]);
+  return { lang, setLang, t, site, href };
 }

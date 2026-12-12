@@ -6,7 +6,7 @@ import { Label, Photo, btn, wrap } from "./parts";
 
 /** `preview` renders the section static (no entrance animation, shorter hero) for the admin editor. */
 export function HeroSection({ preview }: { preview?: boolean }) {
-  const { t, site } = useLang();
+  const { t, site, href } = useLang();
   const fade = preview ? {} : { "data-hero-fade": "" };
   const shift = preview ? "" : "translate-y-4";
   return (
@@ -39,13 +39,13 @@ export function HeroSection({ preview }: { preview?: boolean }) {
         </p>
         <div {...fade} className={`mt-10 flex ${shift} flex-wrap gap-3`}>
           <a
-            href="/contact"
+            href={href("/contact")}
             className={`${btn} bg-white text-ink hover:bg-paper-2`}
           >
             {t.hero.cta}
           </a>
           <a
-            href="/courses"
+            href={href("/courses")}
             className={`${btn} border border-white/40 text-white hover:bg-white/10`}
           >
             {t.hero.cta2}
@@ -106,7 +106,7 @@ export function AboutSection() {
 }
 
 export function CoursesSection() {
-  const { t } = useLang();
+  const { t, href } = useLang();
   return (
     <section id="courses" className="py-24 md:py-32">
       <div className={wrap}>
@@ -143,7 +143,7 @@ export function CoursesSection() {
                 <Ed p={["courses", i, "$", "d"]} text={c.d} />
               </p>
               <a
-                href="/contact"
+                href={href("/contact")}
                 className="mt-5 text-green underline-offset-4 hover:underline"
               >
                 <Ed k="courses.cta" text={t.courses.cta} /> →

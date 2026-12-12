@@ -6,7 +6,7 @@ import { Ed } from "./edit";
 import { Label, Photo, btn, useReveal, wrap } from "./parts";
 
 export default function CoursesPage() {
-  const { t } = useLang();
+  const { t, href } = useLang();
   const root = useRef<HTMLElement>(null);
   useReveal(root);
   const d = t.coursesPage;
@@ -86,7 +86,7 @@ export default function CoursesPage() {
                 </dl>
                 <a
                   data-reveal
-                  href="/contact"
+                  href={href("/contact")}
                   className={`${btn} mt-8 bg-green text-white hover:bg-ink`}
                 >
                   <Ed k="coursesPage.cta" text={d.cta} />

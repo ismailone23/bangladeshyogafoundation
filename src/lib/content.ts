@@ -152,7 +152,7 @@ const en = {
     ],
   },
   coursesPage: {
-    title: "Courses",
+    title: "Yoga courses in Dhaka",
     intro:
       "Three courses, taught in small groups. Start with Foundations if yoga is new to you.",
     learn: "What you will learn",
@@ -272,17 +272,6 @@ const en = {
     cta: "Send us a message",
   },
 // TODO(client): policy text is a plain template, have it reviewed against how the foundation really works before launch.
-  privacy: {
-    title: "Privacy policy",
-    updated: "Last updated: November 2026",
-    sections: [
-      { h: "What we collect", p: "When you write to us through the contact form, we receive the name, phone number and message you type. Your message is sent from your own WhatsApp, so the website itself does not store it." },
-      { h: "How we use it", p: "We use your details only to reply to you, to tell you about the session or course you asked about, and to run our classes safely. We do not sell or share your details with anyone else." },
-      { h: "Cookies and storage", p: "The website does not use tracking or advertising cookies. It saves only your language choice in your own browser." },
-      { h: "Health information", p: "If you tell us about an injury or a health condition so that we can guide you safely, we keep that information private and use it only for your practice." },
-      { h: "Your choices", p: "You can ask us at any time to see, correct or delete the details we hold about you. Contact us using the details in the footer." },
-    ],
-  },
   refund: {
     title: "Refund policy",
     updated: "Last updated: November 2026",
@@ -297,7 +286,6 @@ const en = {
   footer: {
     tag: "Yoga for health, peace & harmony",
     credit: "Photos from Unsplash by",
-    privacy: "Privacy policy",
     refund: "Refund policy",
     contact: "Contact",
     follow: "Follow us",
@@ -456,7 +444,7 @@ const bn: typeof en = {
     ],
   },
   coursesPage: {
-    title: "কোর্স",
+    title: "ঢাকায় যোগ কোর্স",
     intro:
       "ছোট দলে পড়ানো তিনটি কোর্স। যোগ আপনার কাছে নতুন হলে ‘যোগের ভিত্তি’ দিয়ে শুরু করুন।",
     learn: "যা শিখবেন",
@@ -576,17 +564,6 @@ const bn: typeof en = {
     cta: "আমাদের বার্তা পাঠান",
   },
 // TODO(client): policy text is a plain template, have it reviewed against how the foundation really works before launch.
-  privacy: {
-    title: "গোপনীয়তা নীতি",
-    updated: "সর্বশেষ হালনাগাদ: নভেম্বর ২০২৬",
-    sections: [
-      { h: "আমরা কী সংগ্রহ করি", p: "যোগাযোগ ফর্মের মাধ্যমে আপনি যে নাম, ফোন নম্বর ও বার্তা লেখেন তা আমরা পাই। বার্তাটি আপনার নিজের হোয়াটসঅ্যাপ থেকে পাঠানো হয়, তাই ওয়েবসাইট নিজে তা সংরক্ষণ করে না।" },
-      { h: "কীভাবে ব্যবহার করি", p: "আপনার তথ্য আমরা শুধু আপনাকে উত্তর দিতে, আপনার জানতে চাওয়া সেশন বা কোর্স সম্পর্কে জানাতে এবং ক্লাস নিরাপদে চালাতে ব্যবহার করি। আপনার তথ্য আমরা বিক্রি করি না বা অন্য কারও সঙ্গে ভাগ করি না।" },
-      { h: "কুকি ও সংরক্ষণ", p: "ওয়েবসাইট কোনো ট্র্যাকিং বা বিজ্ঞাপনের কুকি ব্যবহার করে না। শুধু আপনার ভাষার পছন্দ আপনার নিজের ব্রাউজারে সংরক্ষণ করে।" },
-      { h: "স্বাস্থ্যসংক্রান্ত তথ্য", p: "নিরাপদে নির্দেশনা দিতে আপনি আঘাত বা স্বাস্থ্য সমস্যার কথা জানালে আমরা তা গোপন রাখি এবং শুধু আপনার অনুশীলনের জন্য ব্যবহার করি।" },
-      { h: "আপনার সিদ্ধান্ত", p: "আপনার সম্পর্কে আমাদের কাছে থাকা তথ্য দেখতে, ঠিক করতে বা মুছে ফেলতে যেকোনো সময় আমাদের জানাতে পারেন। ফুটারের যোগাযোগের তথ্য ব্যবহার করুন।" },
-    ],
-  },
   refund: {
     title: "রিফান্ড নীতি",
     updated: "সর্বশেষ হালনাগাদ: নভেম্বর ২০২৬",
@@ -601,7 +578,6 @@ const bn: typeof en = {
   footer: {
     tag: "স্বাস্থ্য, শান্তি ও সম্প্রীতির জন্য যোগ",
     credit: "ছবি: আনস্প্ল্যাশ, আলোকচিত্রী",
-    privacy: "গোপনীয়তা নীতি",
     refund: "রিফান্ড নীতি",
     contact: "যোগাযোগ",
     follow: "আমাদের অনুসরণ করুন",

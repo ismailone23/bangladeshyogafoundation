@@ -5,7 +5,7 @@ import { Ed } from "./edit";
 import { useLang } from "./lang";
 import { useReveal, wrap } from "./parts";
 
-export default function PolicyPage({ k }: { k: "privacy" | "refund" }) {
+export default function PolicyPage({ k }: { k: "refund" }) {
   const { t } = useLang();
   const root = useRef<HTMLElement>(null);
   useReveal(root);

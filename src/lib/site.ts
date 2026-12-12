@@ -19,8 +19,6 @@ export type Links = {
   address: string;
   whatsapp: string;
   facebook: string;
-  youtube: string;
-  instagram: string;
 };
 export type SiteContent = {
   images: { hero: string; about: string };
@@ -46,14 +44,11 @@ const GALLERY: [string, number, number][] = [
   ["/img/forest.jpg", 2000, 2500],
 ];
 
-// TODO(client): demo social links, set the real ones in /admin (empty ones are hidden from the footer)
 const DEFAULT_LINKS: Links = {
   phone: "+880 1940-633293",
   address: "Suvastu Rialto Tower, Level-7, Dhanmondi 4A, Dhaka",
   whatsapp: "https://wa.me/8801940633293",
   facebook: "https://www.facebook.com/people/Bangladesh-Yoga-Foundation/61596440955878/",
-  youtube: "https://www.youtube.com/",
-  instagram: "https://www.instagram.com/",
 };
 
 export function defaultSite(): SiteContent {
@@ -185,8 +180,6 @@ export function clean(input: unknown): SiteContent {
       address: str(lk.address, d.links.address, 300).trim(),
       whatsapp: "whatsapp" in lk ? url(lk.whatsapp, "") : d.links.whatsapp,
       facebook: "facebook" in lk ? url(lk.facebook, "") : d.links.facebook,
-      youtube: "youtube" in lk ? url(lk.youtube, "") : d.links.youtube,
-      instagram: "instagram" in lk ? url(lk.instagram, "") : d.links.instagram,
     },
     en: text("en"),
     bn: text("bn"),

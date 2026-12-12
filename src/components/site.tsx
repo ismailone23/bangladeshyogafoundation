@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const TAB_IMAGES = ["/img/group.jpg", "/img/med.jpg", "/img/sil.jpg"];
 
 export default function Site() {
-  const { lang, t } = useLang();
+  const { lang, t, href } = useLang();
   const [tab, setTab] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   useReveal(root);
@@ -207,7 +207,7 @@ export default function Site() {
                   </div>
                   <p className="text-muted"><Ed k={`events.items.${i}.where`} text={e.where} /></p>
                   <a
-                    href="/contact"
+                    href={href("/contact")}
                     className="text-green underline-offset-4 hover:underline"
                   >
                     <Ed k="events.cta" text={t.events.cta} /> →
@@ -336,7 +336,7 @@ export default function Site() {
             </p>
             <a
               data-reveal
-              href="/contact"
+              href={href("/contact")}
               className={`${btn} mt-10 bg-white text-ink hover:bg-paper-2`}
             >
               <Ed k="join.cta" text={t.join.cta} />

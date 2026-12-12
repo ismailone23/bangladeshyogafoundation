@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useLang } from "./lang";
 import { LangSwitch, btn, wrap } from "./parts";
+import { barePath } from "@/lib/seo";
 
 // TODO(client): add the foundation's real photographer-credit list if photos change
 const CREDITS =
@@ -22,8 +23,8 @@ const pageLinks = (t: ReturnType<typeof useLang>["t"]) => [
 ];
 
 export function Header() {
-  const { lang, setLang, t } = useLang();
-  const path = usePathname();
+  const { lang, setLang, t, href } = useLang();
+  const path = barePath(usePathname());
   const home = path === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -64,7 +65,7 @@ export function Header() {
     >
       <div className={`${wrap} flex ${scrolled || !home ? "h-16" : "h-20"} items-center justify-between gap-4 transition-[height] duration-300`}>
         <Link
-          href="/"
+          href={href("/")}
           className="flex items-center gap-3"
           aria-label="Bangladesh Yoga Foundation"
         >
@@ -85,12 +86,12 @@ export function Header() {
           </span>
         </Link>
         <nav className="hidden items-center gap-7 text-[15px] xl:flex">
-          {links.map(([href, label]) => (
+          {links.map(([to, label]) => (
             <Link
-              key={href}
-              href={href}
-              aria-current={path === href ? "page" : undefined}
-              className={`relative py-1 transition-opacity after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-sun after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 ${path === href ? "opacity-100" : "opacity-90 after:scale-x-0"}`}
+              key={to}
+              href={href(to)}
+              aria-current={path === to ? "page" : undefined}
+              className={`relative py-1 transition-opacity after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-sun after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 ${path === to ? "opacity-100" : "opacity-90 after:scale-x-0"}`}
             >
               {label}
             </Link>
@@ -99,7 +100,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <LangSwitch lang={lang} onChange={setLang} />
           <Link
-            href="/contact"
+            href={href("/contact")}
             className={`${btn} h-10 px-5 text-[15px] max-md:hidden ${dark ? "bg-white text-ink hover:bg-paper-2" : "bg-green text-white hover:bg-ink"}`}
           >
             {t.nav.join}
@@ -131,10 +132,10 @@ export function Header() {
             className="overflow-y-auto bg-paper max-h-[calc(100dvh-5rem)] xl:hidden"
           >
             <div className={`${wrap} flex flex-col py-2`}>
-              {links.map(([href, label]) => (
+              {links.map(([to, label]) => (
                 <Link
-                  key={href}
-                  href={href}
+                  key={to}
+                  href={href(to)}
                   onClick={() => setMenu(false)}
                   className="border-b border-line py-4 font-serif text-2xl"
                 >
@@ -142,7 +143,7 @@ export function Header() {
                 </Link>
               ))}
               <Link
-                href="/contact"
+                href={href("/contact")}
                 onClick={() => setMenu(false)}
                 className={`${btn} my-5 justify-center bg-green text-white md:hidden`}
               >
@@ -157,7 +158,7 @@ export function Header() {
 }
 
 export function Footer() {
-  const { t, site } = useLang();
+  const { t, site, href } = useLang();
   const k = site.links;
   const phoneHref = k.phone ? `tel:${k.phone.replace(/[^+\d]/g, "")}` : "";
   const contact = [
@@ -167,8 +168,6 @@ export function Footer() {
   ].filter(Boolean) as { label: string; href: string }[];
   const social = [
     k.facebook && { label: "Facebook", href: k.facebook },
-    k.youtube && { label: "YouTube", href: k.youtube },
-    k.instagram && { label: "Instagram", href: k.instagram },
   ].filter(Boolean) as { label: string; href: string }[];
   const column = (title: string, links: { label: string; href: string }[]) =>
     links.length > 0 && (
@@ -208,8 +207,7 @@ export function Footer() {
         {column(t.footer.follow, social)}
       </div>
       <p className={`${wrap} mt-10 flex gap-6 border-t border-white/15 pt-6 text-sm text-white/75`}>
-        <Link href="/privacy" className="underline-offset-4 hover:underline">{t.footer.privacy}</Link>
-        <Link href="/refund" className="underline-offset-4 hover:underline">{t.footer.refund}</Link>
+        <Link href={href("/refund")} className="underline-offset-4 hover:underline">{t.footer.refund}</Link>
       </p>
       <p className={`${wrap} mt-4 text-sm text-white/55`}>
         {t.footer.credit} {CREDITS}
