@@ -41,6 +41,18 @@ export function Header() {
     };
   }, [path]);
 
+  // lock page scroll behind the open mobile menu; Escape closes it
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
+
   const links = pageLinks(t);
   // over the hero photo the bar is transparent; everywhere else it is solid
   const dark = home && !scrolled && !menu;
@@ -48,7 +60,7 @@ export function Header() {
   return (
     <header
       data-dark={dark}
-      className={`group fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${dark ? "text-white" : "bg-paper/85 text-ink shadow-[0_1px_0_var(--line)] backdrop-blur-md"}`}
+      className={`group fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${dark ? "bg-linear-to-b from-black/50 to-transparent text-white" : menu ? "bg-paper text-ink" : "bg-paper/90 text-ink shadow-[0_1px_0_var(--line)] backdrop-blur-md"}`}
     >
       <div className={`${wrap} flex ${scrolled || !home ? "h-16" : "h-20"} items-center justify-between gap-4 transition-[height] duration-300`}>
         <Link
@@ -72,13 +84,13 @@ export function Header() {
             Bangladesh Yoga Foundation
           </span>
         </Link>
-        <nav className="hidden items-center gap-8 text-[15px] lg:flex">
+        <nav className="hidden items-center gap-7 text-[15px] xl:flex">
           {links.map(([href, label]) => (
             <Link
               key={href}
               href={href}
               aria-current={path === href ? "page" : undefined}
-              className={`relative py-1 transition-opacity after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-sun after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 ${path === href ? "opacity-100" : "opacity-80 after:scale-x-0"}`}
+              className={`relative py-1 transition-opacity after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-sun after:transition-transform after:duration-300 hover:opacity-100 hover:after:scale-x-100 ${path === href ? "opacity-100" : "opacity-90 after:scale-x-0"}`}
             >
               {label}
             </Link>
@@ -96,7 +108,7 @@ export function Header() {
             aria-label="Menu"
             aria-expanded={menu}
             onClick={() => setMenu(!menu)}
-            className="grid size-10 place-items-center lg:hidden"
+            className="grid size-10 place-items-center xl:hidden"
           >
             <span className="relative block h-3 w-5">
               <span
@@ -116,7 +128,7 @@ export function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden bg-paper lg:hidden"
+            className="overflow-y-auto bg-paper max-h-[calc(100dvh-5rem)] xl:hidden"
           >
             <div className={`${wrap} flex flex-col py-2`}>
               {links.map(([href, label]) => (
@@ -149,9 +161,9 @@ export function Footer() {
   const k = site.links;
   const phoneHref = k.phone ? `tel:${k.phone.replace(/[^+\d]/g, "")}` : "";
   const contact = [
-    k.email && { label: k.email, href: `mailto:${k.email}` },
     k.phone && { label: k.phone, href: phoneHref },
     k.whatsapp && { label: "WhatsApp", href: k.whatsapp },
+    k.address && { label: k.address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.address)}` },
   ].filter(Boolean) as { label: string; href: string }[];
   const social = [
     k.facebook && { label: "Facebook", href: k.facebook },

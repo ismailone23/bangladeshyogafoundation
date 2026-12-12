@@ -39,8 +39,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
     alternateName: ["Yoga Foundation Bangladesh", "BYF"],
     knowsAbout: ["Yoga", "Pranayama", "Meditation"],
     areaServed: { "@type": "Country", name: "Bangladesh" },
-    address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-    ...(k.email && { email: k.email }),
+    address: { "@type": "PostalAddress", ...(k.address && { streetAddress: k.address }), addressLocality: "Dhaka", addressCountry: "BD" },
     ...(k.phone && { telephone: k.phone }),
     sameAs: [k.facebook, k.youtube, k.instagram].filter((u) => u && !/^https:\/\/(www\.)?\w+\.com\/?$/.test(u)),
   };

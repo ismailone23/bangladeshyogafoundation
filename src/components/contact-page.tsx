@@ -10,7 +10,7 @@ const field =
 
 export default function ContactPage() {
   const { t, site } = useLang();
-  const EMAIL = site.links.email;
+  const WA = site.links.whatsapp;
   const root = useRef<HTMLElement>(null);
   useReveal(root);
   const c = t.contact;
@@ -21,11 +21,11 @@ export default function ContactPage() {
 
   const send = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!EMAIL) return;
+    if (!WA) return;
     const f = new FormData(e.currentTarget);
     const text =
-      `${c.msg} ${f.get("interest")}\n$<Ed k="contact.name" text={c.name} />: ${f.get("name")}\n$<Ed k="contact.phone" text={c.phone} />: ${f.get("phone")}\n${f.get("message") ?? ""}`.trim();
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${c.subject}: ${f.get("interest")}`)}&body=${encodeURIComponent(text)}`;
+      `${c.msg} ${f.get("interest")}\n${c.name}: ${f.get("name")}\n${c.phone}: ${f.get("phone")}\n${f.get("message") ?? ""}`.trim();
+    window.open(`${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
   return (
@@ -42,6 +42,7 @@ export default function ContactPage() {
           <div data-reveal className="mt-12 rounded-2xl border-l-4 border-green bg-white p-6">
             <h2 className="font-serif text-2xl"><Ed k="contact.where" text={c.where} /></h2>
             <p className="mt-2 text-ink-2"><Ed k="contact.whereBody" text={c.whereBody} /></p>
+            {site.links.address && <p className="mt-4 font-medium">{site.links.address}</p>}
           </div>
         </div>
         <form data-reveal onSubmit={send} className="rounded-3xl bg-white p-6 md:col-span-7 md:p-10">
@@ -82,7 +83,7 @@ export default function ContactPage() {
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <button
               type="submit"
-              disabled={!EMAIL}
+              disabled={!WA}
               className={`${btn} bg-green text-white hover:bg-ink disabled:opacity-50`}
             >
               {c.send}

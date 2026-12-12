@@ -212,8 +212,8 @@ const en = {
     phone: "Phone",
     interest: "I am interested in",
     message: "Message (optional)",
-    send: "Send email",
-    note: "This opens your email app with the message ready to send.",
+    send: "Send on WhatsApp",
+    note: "This opens WhatsApp with the message ready to send.",
     subject: "Session enquiry",
     where: "Where we practise",
     whereBody:
@@ -276,7 +276,7 @@ const en = {
     title: "Privacy policy",
     updated: "Last updated: November 2026",
     sections: [
-      { h: "What we collect", p: "When you write to us through the contact form, we receive the name, phone number and message you type. Your message is sent from your own email app, so the website itself does not store it." },
+      { h: "What we collect", p: "When you write to us through the contact form, we receive the name, phone number and message you type. Your message is sent from your own WhatsApp, so the website itself does not store it." },
       { h: "How we use it", p: "We use your details only to reply to you, to tell you about the session or course you asked about, and to run our classes safely. We do not sell or share your details with anyone else." },
       { h: "Cookies and storage", p: "The website does not use tracking or advertising cookies. It saves only your language choice in your own browser." },
       { h: "Health information", p: "If you tell us about an injury or a health condition so that we can guide you safely, we keep that information private and use it only for your practice." },
@@ -516,8 +516,8 @@ const bn: typeof en = {
     phone: "ফোন",
     interest: "আমি আগ্রহী",
     message: "বার্তা (ঐচ্ছিক)",
-    send: "ইমেইল পাঠান",
-    note: "এতে আপনার ইমেইল অ্যাপ বার্তা তৈরি অবস্থায় খুলবে।",
+    send: "হোয়াটসঅ্যাপে পাঠান",
+    note: "এতে হোয়াটসঅ্যাপ বার্তা তৈরি অবস্থায় খুলবে।",
     subject: "সেশন সম্পর্কে জিজ্ঞাসা",
     where: "কোথায় অনুশীলন করি",
     whereBody:
@@ -580,7 +580,7 @@ const bn: typeof en = {
     title: "গোপনীয়তা নীতি",
     updated: "সর্বশেষ হালনাগাদ: নভেম্বর ২০২৬",
     sections: [
-      { h: "আমরা কী সংগ্রহ করি", p: "যোগাযোগ ফর্মের মাধ্যমে আপনি যে নাম, ফোন নম্বর ও বার্তা লেখেন তা আমরা পাই। বার্তাটি আপনার নিজের ইমেইল অ্যাপ থেকে পাঠানো হয়, তাই ওয়েবসাইট নিজে তা সংরক্ষণ করে না।" },
+      { h: "আমরা কী সংগ্রহ করি", p: "যোগাযোগ ফর্মের মাধ্যমে আপনি যে নাম, ফোন নম্বর ও বার্তা লেখেন তা আমরা পাই। বার্তাটি আপনার নিজের হোয়াটসঅ্যাপ থেকে পাঠানো হয়, তাই ওয়েবসাইট নিজে তা সংরক্ষণ করে না।" },
       { h: "কীভাবে ব্যবহার করি", p: "আপনার তথ্য আমরা শুধু আপনাকে উত্তর দিতে, আপনার জানতে চাওয়া সেশন বা কোর্স সম্পর্কে জানাতে এবং ক্লাস নিরাপদে চালাতে ব্যবহার করি। আপনার তথ্য আমরা বিক্রি করি না বা অন্য কারও সঙ্গে ভাগ করি না।" },
       { h: "কুকি ও সংরক্ষণ", p: "ওয়েবসাইট কোনো ট্র্যাকিং বা বিজ্ঞাপনের কুকি ব্যবহার করে না। শুধু আপনার ভাষার পছন্দ আপনার নিজের ব্রাউজারে সংরক্ষণ করে।" },
       { h: "স্বাস্থ্যসংক্রান্ত তথ্য", p: "নিরাপদে নির্দেশনা দিতে আপনি আঘাত বা স্বাস্থ্য সমস্যার কথা জানালে আমরা তা গোপন রাখি এবং শুধু আপনার অনুশীলনের জন্য ব্যবহার করি।" },

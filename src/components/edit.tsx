@@ -83,7 +83,7 @@ export function EditBar() {
         <div className="mx-auto grid max-h-[50vh] max-w-[1920px] gap-3 overflow-auto p-4 sm:grid-cols-2 lg:grid-cols-3">
           {(Object.keys(site.links) as (keyof Links)[]).map((k) => (
             <label key={k}>
-              {k} {k === "email" || k === "phone" ? "" : "(link)"}
+              {k} {k === "phone" || k === "address" ? "" : "(link)"}
               <input
                 className={input}
                 value={site.links[k]}

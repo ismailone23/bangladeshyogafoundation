@@ -15,8 +15,8 @@ export type LangText = {
   about: { title: string; body: string };
 };
 export type Links = {
-  email: string;
   phone: string;
+  address: string;
   whatsapp: string;
   facebook: string;
   youtube: string;
@@ -46,12 +46,12 @@ const GALLERY: [string, number, number][] = [
   ["/img/forest.jpg", 2000, 2500],
 ];
 
-// TODO(client): demo links, set the real ones in /admin (empty ones are hidden from the footer)
+// TODO(client): demo social links, set the real ones in /admin (empty ones are hidden from the footer)
 const DEFAULT_LINKS: Links = {
-  email: "hello@example.com",
-  phone: "",
-  whatsapp: "https://wa.me/",
-  facebook: "https://www.facebook.com/",
+  phone: "+880 1940-633293",
+  address: "Suvastu Rialto Tower, Level-7, Dhanmondi 4A, Dhaka",
+  whatsapp: "https://wa.me/8801940633293",
+  facebook: "https://www.facebook.com/people/Bangladesh-Yoga-Foundation/61596440955878/",
   youtube: "https://www.youtube.com/",
   instagram: "https://www.instagram.com/",
 };
@@ -96,10 +96,6 @@ const url = (v: unknown, fb: string) => {
   const s = typeof v === "string" ? v.trim() : "";
   return /^(https?:\/\/[^\s]+|\/(?!\/)[^\s]*)$/.test(s) ? s.slice(0, 1000) : fb;
 };
-const email = (v: unknown, fb: string) =>
-  typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
-    ? v.trim().slice(0, 200)
-    : fb;
 const phone = (v: unknown, fb: string) =>
   typeof v === "string" && /^[+0-9 ()-]{0,30}$/.test(v.trim()) ? v.trim() : fb;
 
@@ -185,8 +181,8 @@ export function clean(input: unknown): SiteContent {
         .filter(([, v]) => v),
     ),
     links: {
-      email: "email" in lk ? email(lk.email, "") : d.links.email,
       phone: phone(lk.phone, d.links.phone),
+      address: str(lk.address, d.links.address, 300).trim(),
       whatsapp: "whatsapp" in lk ? url(lk.whatsapp, "") : d.links.whatsapp,
       facebook: "facebook" in lk ? url(lk.facebook, "") : d.links.facebook,
       youtube: "youtube" in lk ? url(lk.youtube, "") : d.links.youtube,

@@ -184,7 +184,7 @@ export function EventSection() {
           </dl>
         </div>
         <div data-reveal className="relative aspect-4/5 overflow-hidden rounded-2xl md:col-span-5">
-          <Photo src="/img/sound-yoga.png" alt={t.event.alt} sizes="(min-width:768px) 40vw, 100vw" />
+          <Photo src="/img/sound-yoga.png" alt={t.event.alt} sizes="(min-width:768px) 40vw, 100vw" eager />
         </div>
       </div>
     </section>
